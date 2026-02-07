@@ -1,0 +1,306 @@
+:root {
+    --primary-color: #2563EB;
+    --secondary-color: #1D4ED8;
+    --accent-color: #38BDF8;
+    --success-color: #10B981;
+    --danger-color: #1E40AF;
+    --light-bg: #F1F5F9;
+    --lighter-bg: #F8FAFC;
+    --card-bg: rgba(255, 255, 255, 0.9);
+    --report-bg: rgba(219, 234, 254, 0.8);
+    --alert-bg: rgba(37, 99, 235, 0.12);
+    --text-light: #1F2937;
+    --text-gray: #64748B;
+    --text-dark: #0F172A;
+    --border-radius: 16px;
+    --border-radius-lg: 24px;
+    --box-shadow: 0 16px 40px rgba(37, 99, 235, 0.18);
+    --box-shadow-hover: 0 24px 55px rgba(37, 99, 235, 0.25);
+    --glass-blur: blur(18px);
+    --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Calm light gradient background */
+body, .stApp {
+    color: var(--text-light);
+    background: linear-gradient(135deg, #FFFFFF 0%, #F3F6FB 40%, #E2E8F7 70%, #DBEAFE 100%);
+    font-family: 'Inter', 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    letter-spacing: 0.3px;
+}
+
+/* Premium cards with subtle depth */
+.report-box, .stAlert, [data-testid="stMetric"], .stExpander {
+    background: var(--card-bg);
+    border-radius: var(--border-radius-lg);
+    box-shadow: var(--box-shadow);
+    backdrop-filter: var(--glass-blur);
+    border: 1px solid rgba(37, 99, 235, 0.15);
+    transition: var(--transition);
+    margin-bottom: 2rem;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.report-box::before, [data-testid="stMetric"]::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.12), transparent);
+    transition: var(--transition);
+}
+
+.report-box:hover::before, [data-testid="stMetric"]:hover::before {
+    left: 100%;
+}
+
+@keyframes fadeInUp {
+    from { 
+        opacity: 0; 
+        transform: translateY(40px);
+    }
+    to { 
+        opacity: 1; 
+        transform: translateY(0);
+    }
+}
+
+.report-box:hover, [data-testid="stMetric"]:hover, .stExpander:hover {
+    box-shadow: var(--box-shadow-hover);
+    transform: translateY(-8px) scale(1.02);
+    border-color: var(--primary-color);
+    background: rgba(219, 234, 254, 0.9);
+}
+
+/* Premium typography */
+.main-header {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin-bottom: 2rem;
+    margin-top: 1rem;
+    color: var(--text-dark);
+    font-family: 'Inter', sans-serif;
+    letter-spacing: -0.5px;
+    text-shadow: none;
+    background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 50%, #38BDF8 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: fadeIn 1s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.sub-header {
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    color: var(--text-light);
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.5px;
+    text-shadow: none;
+}
+
+.dashboard-white-text,
+.stMarkdownContainer, .stMarkdown, .stText, .stCaption, .stSubheader,
+h1, h2, h3, h4, h5, h6, p {
+    color: var(--text-light) !important;
+    font-family: 'Inter', sans-serif;
+    text-shadow: none;
+}
+
+/* Metric values */
+[data-testid="stMetricValue"] {
+    font-size: 2.5rem !important;
+    font-weight: 700 !important;
+    background: linear-gradient(135deg, #2563EB 0%, #38BDF8 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Premium buttons with glow effect */
+button, .stButton>button, .stDownloadButton>button {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: #FFFFFF !important;
+    border-radius: var(--border-radius) !important;
+    border: none !important;
+    padding: 1rem 2rem !important;
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    transition: var(--transition);
+    font-family: 'Inter', sans-serif;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    box-shadow: 0 10px 30px rgba(37, 99, 235, 0.28);
+    cursor: pointer;
+    outline: none;
+    position: relative;
+    overflow: hidden;
+}
+
+button::before, .stButton>button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+button:hover::before, .stButton>button:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+button:hover, .stButton>button:hover, .stDownloadButton>button:hover {
+    background: linear-gradient(135deg, var(--secondary-color) 0%, var(--accent-color) 100%);
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 20px 50px rgba(37, 99, 235, 0.4);
+}
+
+button:active, .stButton>button:active {
+    transform: translateY(-2px) scale(1.02);
+}
+
+/* Premium sidebar with cool blue gradient */
+.stSidebar, .stSidebarContent {
+    background: linear-gradient(180deg, #1E3A8A 0%, #1D4ED8 50%, #2563EB 100%) !important;
+    color: #FFFFFF !important;
+    padding: 2rem 1.5rem;
+    border-radius: 0;
+    box-shadow: 4px 0 30px rgba(15, 23, 42, 0.25);
+    backdrop-filter: blur(18px);
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Sidebar text and elements */
+.stSidebar h1, .stSidebar h2, .stSidebar h3, 
+.stSidebar p, .stSidebar label, .stSidebar div,
+[data-testid="stSidebar"] * {
+    color: #FFFFFF !important;
+}
+
+.stSidebar h1 {
+    font-size: 1.75rem !important;
+    font-weight: 700 !important;
+    margin-bottom: 2rem !important;
+    text-align: center;
+    background: linear-gradient(135deg, #93C5FD 0%, #2563EB 100%);
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Sidebar radio buttons with modern design */
+.stSidebar .stRadio > label,
+.stSidebar [role="radiogroup"] label,
+.stSidebar [data-baseweb="radio"] label {
+    color: var(--text-light) !important;
+    font-size: 1rem !important;
+    font-weight: 500 !important;
+    padding: 0.75rem 1rem !important;
+    border-radius: 12px !important;
+    transition: var(--transition);
+    margin: 0.25rem 0 !important;
+}
+
+.stSidebar [role="radiogroup"] > label:hover {
+    background: rgba(148, 197, 253, 0.25) !important;
+}
+
+/* Sidebar radio button circles */
+.stSidebar [data-baseweb="radio"] > div {
+    border-color: var(--primary-color) !important;
+    border-width: 2px !important;
+}
+
+.stSidebar [data-baseweb="radio"] input:checked ~ div > div {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)) !important;
+}
+
+/* Sidebar markdown and dividers */
+.stSidebar .stMarkdown {
+    color: #E2E8F0 !important;
+}
+
+.stSidebar hr {
+    border: none !important;
+    height: 1px !important;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent) !important;
+    margin: 1.5rem 0 !important;
+}
+
+/* Premium inputs with glow */
+input, textarea, .stTextInput input, .stTextArea textarea, .stSelectbox select {
+    background: rgba(255, 255, 255, 0.95) !important;
+    color: var(--text-dark) !important;
+    border-radius: var(--border-radius);
+    border: 2px solid rgba(37, 99, 235, 0.22);
+    padding: 0.875rem 1.25rem !important;
+    transition: var(--transition);
+    font-size: 1rem;
+    font-family: 'Inter', sans-serif;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+input:focus, textarea:focus, .stTextInput input:focus, .stTextArea textarea:focus, .stSelectbox select:focus {
+    border: 2px solid var(--primary-color);
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.2), 0 8px 25px rgba(15, 23, 42, 0.12);
+    transform: translateY(-2px);
+}
+
+input::placeholder, textarea::placeholder {
+    color: #94a3b8;
+    font-style: italic;
+}
+
+/* Data display */
+.stDataFrame, .stTable {
+    background: rgba(255,255,255,0.97);
+    border-radius: var(--border-radius);
+    color: var(--text-dark) !important;
+    padding: 1.3rem;
+    border: 1.2px solid var(--primary-color);
+    width: 100%;
+    box-shadow: 0 2px 10px rgba(25, 118, 210, 0.10);
+    overflow-x: auto;
+    font-size: 1.05rem;
+}
+
+.stDataFrame tr:hover, .stTable tr:hover {
+    background: rgba(25, 118, 210, 0.07);
+    transition: background 0.18s;
+}
+
+/* Utility classes and responsive remain unchanged */
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .main-header {
+        font-size: 2.1rem;
+    }
+    .sub-header {
+        font-size: 1.3rem;
+    }
+    .flex-row {
+        flex-direction: column;
+    }
+    .stSidebar {
+        padding: 1.1rem 0.6rem;
+    }
+}
